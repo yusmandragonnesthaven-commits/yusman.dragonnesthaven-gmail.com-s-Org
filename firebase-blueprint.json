@@ -1,0 +1,164 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user settings and profile data.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "preferredLanguage": { "type": "string", "enum": ["id", "en", "ja", "ko"], "description": "UI & AI language code." },
+        "darkModePreference": { "type": "string", "enum": ["AUTO", "LIGHT", "DARK"], "description": "Theme preference." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "displayName", "preferredLanguage", "darkModePreference", "createdAt", "updatedAt"]
+    },
+    "Trip": {
+      "title": "Trip",
+      "description": "Collaborative travel trip with budget, dates, and invite code.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Creator Firebase Auth UID." },
+        "memberUids": { "type": "array", "description": "List of member UIDs (max 20)." },
+        "memberNames": { "type": "object", "description": "Map of UID to display name." },
+        "title": { "type": "string", "description": "Trip title." },
+        "destination": { "type": "string", "description": "Primary destination city/region." },
+        "startDateEpochDay": { "type": "integer", "description": "Start date in epoch days." },
+        "endDateEpochDay": { "type": "integer", "description": "End date in epoch days." },
+        "budgetAmount": { "type": "number", "description": "Total trip budget." },
+        "currency": { "type": "string", "description": "Currency code (IDR, USD, JPY, etc)." },
+        "inviteCode": { "type": "string", "description": "6-character invite code for friends." },
+        "offlineDownloaded": { "type": "boolean", "description": "Whether offline map & cache is enabled." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "memberUids", "memberNames", "title", "destination", "startDateEpochDay", "endDateEpochDay", "budgetAmount", "currency", "inviteCode", "offlineDownloaded", "createdAt", "updatedAt"]
+    },
+    "TripInvite": {
+      "title": "TripInvite",
+      "description": "Lookup document keyed by inviteCode allowing friends to join a trip.",
+      "type": "object",
+      "properties": {
+        "tripId": { "type": "string" },
+        "tripTitle": { "type": "string" },
+        "destination": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tripId", "tripTitle", "destination", "ownerId", "createdAt"]
+    },
+    "ItineraryStop": {
+      "title": "ItineraryStop",
+      "description": "Planned destination or activity stop inside a trip.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "dayNumber": { "type": "integer" },
+        "dateEpochDay": { "type": "integer" },
+        "timeLabel": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "notes": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "estimatedCost": { "type": "number" },
+        "visited": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "memberUids", "dayNumber", "dateEpochDay", "timeLabel", "title", "category", "notes", "latitude", "longitude", "estimatedCost", "visited", "createdAt", "updatedAt"]
+    },
+    "MemoryEntry": {
+      "title": "MemoryEntry",
+      "description": "Daily travel journal entry with location, mood, and photo reference.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "authorName": { "type": "string" },
+        "dateEpochDay": { "type": "integer" },
+        "title": { "type": "string" },
+        "note": { "type": "string" },
+        "locationName": { "type": "string" },
+        "mood": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "memberUids", "authorName", "dateEpochDay", "title", "note", "locationName", "mood", "latitude", "longitude", "createdAt", "updatedAt"]
+    },
+    "TripExpense": {
+      "title": "TripExpense",
+      "description": "Shared or individual trip expense with split-bill metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "title": { "type": "string" },
+        "merchant": { "type": "string" },
+        "category": { "type": "string" },
+        "amount": { "type": "number" },
+        "currency": { "type": "string" },
+        "paidByUid": { "type": "string" },
+        "paidByName": { "type": "string" },
+        "splitAmongUids": { "type": "array" },
+        "settledUids": { "type": "array" },
+        "dateEpochDay": { "type": "integer" },
+        "receiptSummary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "memberUids", "title", "merchant", "category", "amount", "currency", "paidByUid", "paidByName", "splitAmongUids", "settledUids", "dateEpochDay", "createdAt", "updatedAt"]
+    },
+    "MemberLocation": {
+      "title": "MemberLocation",
+      "description": "Real-time collaborator map pin inside a trip.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "displayName": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "statusMessage": { "type": "string" },
+        "sharing": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "memberUids", "displayName", "latitude", "longitude", "statusMessage", "sharing", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user settings and profile."
+    },
+    "/trips/{tripId}": {
+      "schema": { "$ref": "#/entities/Trip" },
+      "description": "Collaborative trips accessible to members."
+    },
+    "/trip_invites/{inviteCode}": {
+      "schema": { "$ref": "#/entities/TripInvite" },
+      "description": "Direct get-only lookup for joining a trip by invite code."
+    },
+    "/trips/{tripId}/stops/{stopId}": {
+      "schema": { "$ref": "#/entities/ItineraryStop" },
+      "description": "Itinerary stops scoped to trip members."
+    },
+    "/trips/{tripId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryEntry" },
+      "description": "Travel journal memories scoped to trip members."
+    },
+    "/trips/{tripId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/TripExpense" },
+      "description": "Shared trip expenses and split-bill records."
+    },
+    "/trips/{tripId}/locations/{memberUid}": {
+      "schema": { "$ref": "#/entities/MemberLocation" },
+      "description": "Live collaborator map locations inside a trip."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Jelajah",
+  "description": "Smart offline-capable travel companion with calendar journals, interactive maps, AI itineraries, weather/traffic alerts, receipt scanning, and collaborative group split-bill tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
