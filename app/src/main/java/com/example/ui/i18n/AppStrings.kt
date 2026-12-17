@@ -59,7 +59,8 @@ data class AppStrings(
     val save: String,
     val cancel: String,
     val create: String,
-    val join: String
+    val join: String,
+    val createdByLabel: String
 )
 
 fun stringsFor(language: AppLanguage): AppStrings = when (language) {
@@ -120,7 +121,8 @@ fun stringsFor(language: AppLanguage): AppStrings = when (language) {
         save = "Simpan",
         cancel = "Batal",
         create = "Buat",
-        join = "Gabung"
+        join = "Gabung",
+        createdByLabel = "Pembuat aplikasi: yusmanfz"
     )
     AppLanguage.ENGLISH -> AppStrings(
         appTagline = "Smart Offline-First Travel Companion",
@@ -179,7 +181,8 @@ fun stringsFor(language: AppLanguage): AppStrings = when (language) {
         save = "Save",
         cancel = "Cancel",
         create = "Create",
-        join = "Join"
+        join = "Join",
+        createdByLabel = "Created by: yusmanfz"
     )
     AppLanguage.JAPANESE -> AppStrings(
         appTagline = "スマート＆オフライン旅パートナー",
@@ -238,7 +241,8 @@ fun stringsFor(language: AppLanguage): AppStrings = when (language) {
         save = "保存",
         cancel = "キャンセル",
         create = "作成",
-        join = "参加"
+        join = "参加",
+        createdByLabel = "制作者: yusmanfz"
     )
     AppLanguage.KOREAN -> AppStrings(
         appTagline = "스마트 오프라인 여행 동반자",
@@ -297,6 +301,7 @@ fun stringsFor(language: AppLanguage): AppStrings = when (language) {
         save = "저장",
         cancel = "취소",
         create = "만들기",
-        join = "참여"
+        join = "참여",
+        createdByLabel = "제작자: yusmanfz"
     )
 }

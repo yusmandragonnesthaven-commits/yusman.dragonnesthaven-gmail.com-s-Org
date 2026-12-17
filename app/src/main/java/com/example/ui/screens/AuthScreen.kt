@@ -267,6 +267,16 @@ fun AuthScreen(
                                 )
                             }
                         }
+
+                        Text(
+                            text = strings.createdByLabel,
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier
+                                .align(Alignment.CenterHorizontally)
+                                .padding(top = 4.dp)
+                                .testTag("app_creator_footer")
+                        )
                     }
                 }
             }
